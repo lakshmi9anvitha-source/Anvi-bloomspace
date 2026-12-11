@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANVI'S BLOOMSPACE 🌸</title>
+<style>
+:root{--fog:#DDD3C9;--berry:#ECC4C3;--blossom:#B97D7B;--mauve:#928E5E;--soldier:#575527;--paper:#F7F2EC;--card:#FFFFFF;--ink:#575527;--muted:#7d7a55;--line:#e6dccf}
+body.dark{--fog:#2a2a17;--paper:#1f1f10;--card:#33341c;--ink:#F1EBDD;--muted:#c9c2a4;--line:#4a4b2c;--berry:#5a3f40}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);font-size:15px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0 0 10px}
+h1{font-size:28px}
+.wrap{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--soldier);color:var(--fog);padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside .brand{font-family:Georgia,serif;font-size:18px;margin:4px 8px 18px}
+aside a{display:block;color:var(--fog);text-decoration:none;padding:9px 12px;border-radius:12px;margin-bottom:3px;font-size:14px}
+aside a:hover{background:rgba(255,255,255,.08)}
+aside a.on{background:var(--blossom);color:#fff}
+main{padding:28px 32px;max-width:1200px;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(87,85,39,.08);margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.split{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.stat{background:linear-gradient(135deg,var(--berry),var(--card));border-radius:18px;padding:16px;border:1px solid var(--line)}
+.stat b{font-size:24px;font-family:Georgia,serif;display:block;margin-top:4px}
+.small{font-size:12.5px;color:var(--muted)}
+button,a.btn{background:var(--blossom);color:#fff;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px;transition:transform .15s,filter .15s;text-decoration:none;display:inline-block}
+button:hover,a.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blossom);outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.mauve{background:var(--mauve)}
+.hon{background:var(--mauve)!important;color:#fff!important;border-color:var(--mauve)!important}
+input,select,textarea{font:inherit;font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{width:100%;min-height:80px}
+form.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+form.row label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-size:13.5px}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.t{text-decoration:line-through;opacity:.6}
+.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mauve),var(--blossom));border-radius:99px;transition:width .5s}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--berry);font-size:12px;color:var(--ink)}
+.big{font-family:Georgia,serif;font-size:clamp(38px,7vw,64px);letter-spacing:1px;font-variant-numeric:tabular-nums}
+.quote{font-family:Georgia,serif;font-style:italic;color:var(--blossom);font-size:17px}
+details summary{cursor:pointer;font-family:Georgia,serif;font-size:17px;padding:4px 0}
+.dots button{width:44px;height:44px;padding:0;border-radius:14px;background:var(--line);color:var(--ink);font-size:20px;margin-right:6px}
+.dots button.on{background:var(--mauve)}
+.tl .tli{display:flex;gap:14px;padding:12px;border-radius:14px;margin-bottom:8px;border:1px solid var(--line);background:var(--card)}
+.tli.cur{background:var(--berry);border-color:var(--blossom);box-shadow:0 0 0 3px rgba(185,125,123,.25)}
+.tli.fin{opacity:.75}
+.tli .tt{min-width:84px;font-family:Georgia,serif;font-size:14px}
+.tli .tc{flex:1}
+.acts{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.acts input[type=checkbox]{width:18px;height:18px}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--soldier);color:var(--fog);padding:14px 16px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:340px;z-index:9;display:none}
+.toast.show{display:block}
+.ring-box{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;max-width:380px;width:calc(100% - 36px);z-index:10}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;overflow-x:auto;padding:10px;gap:4px}aside .brand{display:none}aside a{white-space:nowrap;margin:0}main{padding:18px}}
+@media(max-width:520px){main{padding:12px}.card{padding:14px}.grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.tl .tli{gap:8px;padding:9px}.tli .tt{min-width:65px}button,a.btn{min-height:40px}table{min-width:600px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside><div class="brand">ANVI'S BLOOMSPACE 🌸</div><nav id="nav"></nav></aside>
+  <main id="app"></main>
+</div>
+<div class="toast" id="toast"></div>
+<div id="ring"></div>
+
+<script>
+/* ---------- constants ---------- */
+const K='bloomspace.v1';
+const PAGES=[['home','🌸 Home'],['timetable','🕒 My Timetable'],['garden','🌷 Learning Garden'],['jobs','💼 Job Applications'],['focus','🎧 Focus Room'],['timers','⏰ Clock & Timers'],['habits','🌿 Habit Tracker'],['comm','🌍 Communication'],['life','🎀 Life & Self-Care'],['settings','⚙️ Settings']];
+const CATS={cyber:['🛡️ Cybersecurity'],code:['💻 Python + DSA'],core:['📚 Core CS'],cloud:['☁️ Cloud / Software / QA'],job:['💼 Job search'],interview:['🎤 Interview'],comm:['🌍 Communication'],life:['🎀 Personal'],body:['🌿 Body & routine'],rest:['🌙 Rest']};
+const STUDY=['cyber','code','core','cloud'];
+const TT=[['06:30','07:00','Wake up and freshen up','body'],['07:00','07:20','Pooja 🙏','body'],['07:20','07:50','Exercise / walking','body'],['07:50','08:20','Breakfast','body'],['08:20','10:20','Cybersecurity deep work','cyber'],['10:20','10:40','Break','rest'],['10:40','12:00','Python + DSA','code'],['12:00','13:00','OOP / DBMS / SQL / OS / Networks','core'],['13:00','14:00','Lunch and rest','rest'],['14:00','15:30','Cybersecurity practicals','cyber'],['15:30','16:00','Tea and break','rest'],['16:00','17:00','Cloud / Software / QA','cloud'],['17:00','18:00','Job search and applications','job'],['18:00','18:45','Interview preparation','interview'],['18:45','19:15','Communication and general knowledge','comm'],['19:15','20:00','Entertainment / personal time','life'],['20:00','20:45','Dinner','rest'],['20:45','21:30','Revision and portfolio','core'],['21:30','22:15','Entertainment / self-care','life'],['22:15','22:45','Plan tomorrow and wind down','body'],['22:45','06:30','Sleep 🌙','rest']];
+const SUB=[
+['🛡️ Cybersecurity','Networking Fundamentals','Network basics: LAN, WAN, WLAN|Client-server architecture|OSI model – all seven layers|TCP/IP model|IPv4 and IPv6|Public vs private IP|Subnet mask and default gateway|TCP vs UDP|TCP three-way handshake|Common ports and protocols|DNS and DNS records|DHCP|ARP|ICMP|NAT|VPN|HTTP vs HTTPS|TLS basics|Firewalls and proxies|Packet analysis fundamentals'],
+['🛡️ Cybersecurity','Linux Fundamentals','Filesystem hierarchy|pwd, ls, cd|mkdir, touch|cp, mv, rm|cat, less, head, tail|grep and find|chmod and chown|Users and groups|sudo and permissions|ps, top, kill|df, du, free|ping and traceroute|ip and ss|curl and wget|SSH|Linux logs|Basic Bash scripting'],
+['🛡️ Cybersecurity','Windows Fundamentals','Windows architecture basics|Users and groups|Task Manager|Services|Event Viewer|Windows Defender|PowerShell basics|Windows authentication|Windows event logs|Basic troubleshooting'],
+['🛡️ Cybersecurity','Cybersecurity Fundamentals','CIA triad|Authentication|Authorization|Accounting|AAA|Least privilege|Defence in depth|Zero Trust|Threats and vulnerabilities|Risk and attack surface|Malware types|Virus, worm and trojan|Ransomware|Spyware and rootkits|Phishing and spear phishing|Social engineering|Brute-force attacks|Password spraying|DoS and DDoS|MITM|SQL injection|XSS|Hashing vs encryption|Symmetric vs asymmetric encryption|Digital signatures|Security policies|NIST CSF|ISO 27001|CIS Controls'],
+['🛡️ Cybersecurity','SOC Operations','What is a SOC?|SOC L1, L2 and L3 roles|Events, alerts and incidents|Log sources|Firewall logs|Windows event logs|Linux logs|DNS logs|Authentication logs|SIEM fundamentals|Log collection, parsing, normalization|Correlation rules|SIEM dashboards|Alert triage|False positives and false negatives|Severity and prioritization|Indicators of Compromise|MITRE ATT&CK|Detection rules|Suspicious login investigation|Phishing alert investigation|Suspicious PowerShell activity'],
+['🛡️ Cybersecurity','Incident Response','IR lifecycle|Preparation|Detection and analysis|Containment|Eradication|Recovery|Lessons learned|Evidence collection|Chain of custody|Incident documentation|Escalation|Incident ticket writing|Phishing response playbook|Malware response playbook|Compromised account response'],
+['🛡️ Cybersecurity','Security Tools','Wireshark fundamentals|Capture and display filters|Follow TCP stream|Nmap: host discovery, port scanning, service detection|TryHackMe practical labs|Vulnerability scanning, CVE and CVSS|OWASP Top 10|VirusTotal and PhishTank|URL investigation|Email header analysis|SPF, DKIM and DMARC'],
+['🛡️ Cybersecurity','Cloud Security & AWS','Cloud fundamentals|IaaS, PaaS and SaaS|Shared responsibility model|Regions and Availability Zones|IAM users, groups and roles|IAM policies and MFA|EC2 and Security Groups|S3, bucket policies and encryption|VPC, subnets and route tables|Lambda|CloudWatch|CloudTrail|GuardDuty|KMS|Cloud security monitoring|Cloud incident response'],
+['🛡️ Cybersecurity','CompTIA Security+ Prep','Confirm current exam objectives|General security concepts|Threats, vulnerabilities and mitigations|Security architecture|Security operations|Security program management|Identity and access management|Cryptography|Network security|Cloud security|Risk management|Practice questions|Scenario-based questions|Mock tests 1–3|Revise incorrect answers|Final revision|Certification readiness'],
+['💻 Python + DSA','Python Fundamentals','Variables and data types|Type conversion|Input and output|Operators|Conditionals|For and while loops|Break and continue|Functions, parameters, return|Scope|Strings: indexing, slicing, methods|Lists and list methods|Tuples|Sets|Dictionaries|List comprehensions|Enumerate and zip|Exception handling|File handling basics'],
+['💻 Python + DSA','DSA & Problem Solving','Time and space complexity|Big O notation|Arrays: traversal, max/min, second-largest|Frequency counting|Duplicate detection|String reversal, palindrome, anagrams|Vowel and consonant counting|Two Sum|Two pointers|Sliding window|Hash maps and sets|Linear and binary search|Bubble, selection, insertion sort|Stack and queue|Valid parentheses|Linked lists|Recursion|Trees: DFS and BFS|Mixed coding practice|Merge Strings Alternately|GCD of Strings|Kids With the Greatest Number of Candies|Can Place Flowers|Move Zeroes|Best Time to Buy and Sell Stock'],
+['📚 Core CS','OOP','Class and object|Attributes and methods|Constructors|Encapsulation|Abstraction|Inheritance|Polymorphism|Overloading and overriding|Access modifiers|Static and instance members|Abstract classes and interfaces|Association, aggregation, composition'],
+['📚 Core CS','DBMS & SQL','DBMS vs RDBMS|Keys: primary, foreign, candidate, super, composite|ER diagrams|Normalization 1NF, 2NF, 3NF|ACID and transactions|Indexing and views|Stored procedures|SELECT, DISTINCT, WHERE, ORDER BY, LIMIT|INSERT, UPDATE, DELETE|GROUP BY, HAVING|COUNT, SUM, AVG, MIN, MAX|INNER, LEFT, RIGHT, FULL JOIN|Subqueries|LIKE, IN, BETWEEN, NULL handling'],
+['📚 Core CS','Operating Systems','OS fundamentals and kernel|System calls|Process and thread|Process states, context switching|CPU scheduling: FCFS, SJF, Priority, Round Robin|Deadlocks|Race conditions and synchronization|Paging, segmentation, virtual memory|File systems'],
+['📚 Core CS','Computer Networks','OSI and TCP/IP models|TCP vs UDP|IP addressing and subnetting|DNS, DHCP, ARP, ICMP, NAT|HTTP, HTTPS, TLS|MAC vs IP|Router vs switch|Firewall, proxy, VPN'],
+['☁️ Cloud + AWS','AWS Essentials','Cloud computing|Service and deployment models|AWS global infrastructure|EC2, S3, IAM, VPC|Subnets, Security Groups, route tables|Internet and NAT Gateway|Lambda|CloudWatch, CloudTrail|GuardDuty, KMS|Encryption and monitoring|Security best practices'],
+['🧪 Software Testing + QA','Testing Fundamentals','SDLC and STLC|QA vs QC|Verification vs validation|Test scenarios, cases and data|Functional and non-functional testing|Smoke, sanity, regression, retesting|Unit, integration, system, UAT|Bug lifecycle|Severity vs priority|Black-box and white-box testing|Boundary value analysis|Equivalence partitioning|Automation basics: scripts, assertions, locators|Testing frameworks'],
+['🔗 APIs + Git','APIs, Git & Development','REST API basics|HTTP methods: GET, POST, PUT, PATCH, DELETE|Status codes|JSON, headers, query parameters|Request and response|Git: init, status, add, commit, push, pull|Branches and merge|GitHub repositories, README, pull requests|Debugging and clean code']
+];
+const HABITS=['Wake up on time','Complete pooja','Exercise','Study cybersecurity','Practise coding','Revise core subjects','Apply for jobs','Practise communication','Read the news','Drink enough water','Sleep on time'];
+const COMM=['Read Indian news','Read international news','Learn one finance concept','Learn one political or government topic','Learn one technology development','Practise one group discussion topic','Record a 2-minute speaking exercise','Learn three new English words'];
+const JCATS=['Cybersecurity','SOC Analyst','Cloud','DevOps','Software Development','Python Developer','QA and Testing'];
+const JST=['Interested','Preparing','Applied','Assessment','Interview','Selected 🎉','Rejected','On Hold'];
+const MOODS=[['😊','Happy'],['🌷','Calm'],['🔥','Driven'],['🌧️','Low'],['😴','Tired']];
+const QUOTES=['Small progress is still progress. 🌷','Your future self is thanking you. 🦢','Consistency over perfection. ✨','One day, all this effort will make sense. 🌠','You are building a life you once dreamed of. 🌸','Growing every day, one little task at a time. 🌿','Rest is productive too. 🫶🏻','Show up, even on the slow days. 🦋'];
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const START=new Date(2026,11,12);
+const C=2*Math.PI*100;
+
+/* ---------- state ---------- */
+const DEF=()=>({name:'Anvi',theme:'light',h24:false,sound:true,
+  tasks:TT.map((r,i)=>({id:'t'+i,start:r[0],end:r[1],title:r[2],cat:r[3],rep:'daily',date:''})),
+  done:{},spent:{},syl:{},jobs:[],habits:HABITS.map((n,i)=>({id:'h'+i,name:n,done:{}})),
+  comm:{},notes:{},journal:{},mood:{},watch:[],happy:[],focus:[],alarms:[],
+  focusMin:25,focusSub:SUB[0][1],pomoCfg:{f:25,s:5,l:15},pomoMode:'focus',pomoCycle:0,pomoDay:{},
+  cd:{run:false,rem:300000,tot:300000,end:0},focusT:{run:false,rem:1500000,tot:1500000,end:0},pomo:{run:false,rem:1500000,tot:1500000,end:0},
+  focusRun:null,tt:null});
+function load(){try{const raw=localStorage.getItem(K);if(!raw)return DEF();const parsed=JSON.parse(raw);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))return DEF();return Object.assign(DEF(),parsed)}catch(e){return DEF()}}
+let S=load();
+function save(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){toast('⚠️ Could not save. Browser storage may be full or unavailable.');return false}}
+let SW=(()=>{try{return Object.assign({run:false,base:0,st:0,laps:[]},JSON.parse(localStorage.getItem(K+'.stopwatch')||'{}'))}catch(e){return{run:false,base:0,st:0,laps:[]}}})();
+function saveSW(){try{localStorage.setItem(K+'.stopwatch',JSON.stringify(SW))}catch(e){}}
+let page='home',openSubs=new Set([0]),editJob=null,jobQ='',jobSt='',ringing=[],pend=[],lastBeep=0,lastMin='',ringSig='';
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dk(new Date());
+const addDays=(k,n)=>{const d=new Date(k+'T00:00');d.setDate(d.getDate()+n);return dk(d)};
+const mins=t=>{const[h,m]=(t||'0:0').split(':').map(Number);return h*60+m};
+const f12=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(m)+' '+ap};
+const ft=t=>S.h24?t:f12(t);
+const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
+const wd=k=>new Date(k+'T00:00').getDay();
+const onDay=(t,k)=>t.rep==='daily'||(t.rep==='weekdays'&&wd(k)>=1&&wd(k)<=5)||(t.rep==='once'&&t.date===k);
+const isDone=(id,k)=>!!(S.done[k]&&S.done[k][id]);
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const inBlock=t=>{const s=mins(t.start),e=mins(t.end),n=nowMin();return e>=s?(n>=s&&n<e):(n>=s||n<e)};
+function validTime(v){return /^([01]\d|2[0-3]):[0-5]\d$/.test(v||'')}
+function overlaps(a,b){const spans=t=>{const s=mins(t.start),e=mins(t.end);return e>s?[[s,e]]:[[s,1440],[0,e]]};return spans(a).some(x=>spans(b).some(y=>x[0]<y[1]&&y[0]<x[1]))}
+function sameSchedule(a,b){if(a.rep==='once'&&b.rep==='once')return a.date===b.date;if(a.rep==='once')return b.rep==='daily'||(b.rep==='weekdays'&&wd(a.date)>=1&&wd(a.date)<=5);if(b.rep==='once')return sameSchedule(b,a);return a.rep==='daily'||b.rep==='daily'||a.rep===b.rep}
+function taskConflict(candidate,skipId){return S.tasks.some(t=>t.id!==skipId&&sameSchedule(candidate,t)&&overlaps(candidate,t))}
+const dayTasks=k=>S.tasks.filter(t=>onDay(t,k)).sort((a,b)=>mins(a.start)-mins(b.start));
+function dayStat(k){const l=dayTasks(k),c=l.filter(t=>isDone(t.id,k)).length;return{l,c,n:l.length,p:l.length?Math.round(c/l.length*100):0}}
+function streak(){let k=today();if(!dayStat(k).c)k=addDays(k,-1);let n=0;while(dayStat(k).c){n++;k=addDays(k,-1)}return n}
+function hstreak(h){let k=today();if(!h.done[k])k=addDays(k,-1);let n=0;while(h.done[k]){n++;k=addDays(k,-1)}return n}
+const elapsed=(t,k)=>((S.spent[k]&&S.spent[k][t.id])||0)+(S.tt&&S.tt.id===t.id&&S.tt.k===k?(Date.now()-S.tt.start)/1000:0);
+function studyHrs(k){let s=0;S.tasks.forEach(t=>{if(STUDY.includes(t.cat))s+=elapsed(t,k)});return s/3600}
+const topics=SUB.map((s,i)=>s[2].split('|').map((t,j)=>({k:i+'.'+j,t})));
+const syl=k=>S.syl[k]||{st:'not',pr:'M',note:'',date:''};
+function sylPct(i){const a=topics[i],d=a.filter(x=>syl(x.k).st==='done').length;return a.length?Math.round(d/a.length*100):0}
+function sylTotal(){let d=0,n=0;topics.forEach(a=>a.forEach(x=>{n++;if(syl(x.k).st==='done')d++}));return{d,n,p:n?Math.round(d/n*100):0}}
+function journeyDay(){return Math.floor((new Date(today()+'T00:00')-START)/864e5)+1}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3500)}
+function applyTheme(){document.body.classList.toggle('dark',S.theme==='dark')}
+let AC;
+function beep(){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();[0,.45,.9].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+d);o.stop(AC.currentTime+d+.3)})}catch(e){}}
+
+/* ---------- timers (persisted so refresh keeps them) ---------- */
+const tmrLeft=k=>{const t=S[k];return t.run?Math.max(0,t.end-Date.now()):t.rem};
+function tmrStart(k,ms){S[k]={run:true,end:Date.now()+ms,rem:ms,tot:ms};save()}
+function tmrPause(k){S[k]={...S[k],run:false,rem:tmrLeft(k),end:0};save()}
+function tmrResume(k){S[k]={...S[k],run:true,end:Date.now()+S[k].rem};save()}
+function tmrReset(k,ms){S[k]={run:false,rem:ms,tot:ms,end:0};save()}
+function tmrGo(k,ms){const t=S[k];if(t.run)return tmrPause(k);if(t.rem>0&&t.rem<t.tot)return tmrResume(k);tmrStart(k,ms)}
+const durFor=m=>m==='focus'?S.pomoCfg.f*60000:m==='short'?S.pomoCfg.s*60000:S.pomoCfg.l*60000;
+const swMs=()=>SW.base+(SW.run?Date.now()-SW.st:0);
+
+function onDone(k){
+  const t=S[k];t.run=false;t.rem=0;t.end=0;
+  if(k==='cd'){save();toast('⏰ Countdown finished! 🌸');beep()}
+  if(k==='focusT'){const r=S.focusRun||{m:S.focusMin,s:S.focusSub};S.focus.push({d:today(),m:r.m,s:r.s});save();toast('🎧 Focus session complete. Beautiful work 🌷');beep()}
+  if(k==='pomo'){
+    if(S.pomoMode==='focus'){S.pomoDay[today()]=(S.pomoDay[today()]||0)+1;S.focus.push({d:today(),m:S.pomoCfg.f,s:'Pomodoro'});S.pomoCycle++;S.pomoMode=S.pomoCycle%4===0?'long':'short';toast('🍅 Focus done! Break time 🌿')}
+    else{S.pomoMode='focus';toast('🌸 Break over. Ready for focus?')}
+    S.pomo={run:false,rem:durFor(S.pomoMode),tot:durFor(S.pomoMode),end:0};beep();
+  }
+  save();
+  if(page==='timers'||page==='focus')render();
+}
+
+/* ---------- alarms ---------- */
+function checkAlarms(hm){
+  const k=today();
+  const current=mins(hm);
+  S.alarms.forEach(a=>{const delta=(current-mins(a.time)+1440)%1440;if(a.on&&delta<=1&&a.last!==k+a.time&&(a.rep==='daily'||a.date===k)){a.last=k+a.time;ringing.push(a);lastBeep=0;try{if('Notification' in window&&Notification.permission==='granted')new Notification('⏰ '+a.label)}catch(e){}}});
+  save();
+}
+function ringUI(){
+  const sig=ringing.map(a=>a.id).join();if(sig===ringSig)return;ringSig=sig;
+  const r=$('#ring');if(!ringing.length){r.innerHTML='';return}
+  const a=ringing[0];
+  r.innerHTML=`<div class="toast show ring-box"><b>⏰ ${esc(a.label)}</b><div class="small" style="color:var(--fog)">${ft(a.time)} · time for your next block 🌸</div><div style="margin-top:10px;display:flex;gap:8px"><button data-act="dismiss">Dismiss</button><button class="ghost" style="color:#fff;border-color:#fff" data-act="snooze">Snooze 5 min</button></div></div>`;
+}
+
+/* ---------- views ---------- */
+const V={};
+function timeline(L,k){
+  if(!L.length)return '<div class="empty">No tasks for today. Add one in My Timetable 🌿</div>';
+  return '<div class="tl">'+L.map(t=>{
+    const d=isDone(t.id,k),cur=inBlock(t)&&!d,sp=elapsed(t,k),st=d?'Completed ✅':cur?'In progress 🌷':'Upcoming',run=S.tt&&S.tt.id===t.id;
+    return `<div class="tli ${cur?'cur':''} ${d?'fin':''}"><div class="tt">${ft(t.start)}<br><span class="small">to ${ft(t.end)}</span></div><div class="tc"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b class="${d?'t':''}">${esc(t.title)}</b><span class="pill">${CATS[t.cat][0]}</span></div><div class="small">${st} · ⏱ ${hms(sp*1000)}</div><div class="acts"><input type="checkbox" data-act="done" data-id="${esc(t.id)}" ${d?'checked':''} aria-label="Completed"><button class="ghost" data-act="done" data-id="${esc(t.id)}">${d?'↺ Undo':'✓ Mark complete'}</button><button class="ghost" data-act="tt" data-id="${esc(t.id)}">${run?'■ Stop timer':'▶ Start timer'}</button></div></div></div>`;
+  }).join('')+'</div>';
+}
+
+V.home=()=>{
+  const k=today(),s=dayStat(k),cur=s.l.find(inBlock),nxt=s.l.find(t=>!isDone(t.id,k)&&mins(t.start)>nowMin()),st=sylTotal();
+  const wk=[...Array(7)].map((_,i)=>dayStat(addDays(k,-i)).p),wavg=Math.round(wk.reduce((a,b)=>a+b,0)/7);
+  const jd=journeyDay(),jtxt=jd<1?'Starts 12 Dec 2026 🌄':jd>120?'Journey complete 🎇':'Day '+jd+' of 120 🌠';
+  const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night';
+  const q=QUOTES[jd>0?jd%QUOTES.length:0];
+  let nextTxt='All done for today 🎉';
+  if(nxt)nextTxt=esc(nxt.title)+' · '+ft(nxt.start)+' (in '+(mins(nxt.start)-nowMin())+' min)';
+  return `<div class="card" style="background:linear-gradient(135deg,var(--berry),var(--card))">
+  <div class="small" id="clkd"></div>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
+    <div><h1>${g}, ${esc(S.name)} 🌸</h1><div class="quote">“${q}”</div></div>
+    <div style="text-align:right"><div class="big" id="clk" style="font-size:44px">--:--</div><span class="pill">${jtxt}</span></div>
+  </div></div>
+  <div class="grid">
+    <div class="stat"><span class="small">Today's tasks</span><b>${s.c} / ${s.n}</b></div>
+    <div class="stat"><span class="small">Completion today</span><b>${s.p}%</b></div>
+    <div class="stat"><span class="small">Study hours today</span><b>${studyHrs(k).toFixed(1)}h</b></div>
+    <div class="stat"><span class="small">Syllabus completion</span><b>${st.p}%</b></div>
+    <div class="stat"><span class="small">Job applications</span><b>${S.jobs.length}</b></div>
+    <div class="stat"><span class="small">Current streak</span><b>🔥 ${streak()} days</b></div>
+    <div class="stat"><span class="small">Weekly productivity</span><b>${wavg}%</b></div>
+    <div class="stat"><span class="small">Next upcoming task</span><b style="font-size:15px">${nextTxt}</b></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="small">Today's progress · ${s.p}%</div><div class="bar"><i style="width:${s.p}%"></i></div></div>
+  <div class="split">
+    <div class="card"><h3>Today's schedule 🕊️</h3>${timeline(s.l,k)}</div>
+    <div class="card"><h3>Quick actions ✨</h3><div style="display:grid;gap:8px">
+      <a class="btn" href="#focus">🎧 Start focus session</a>
+      <a class="btn" href="#timetable">➕ Add a task</a>
+      <a class="btn" href="#timers">⏱ Start stopwatch</a>
+      <a class="btn" href="#timers">⏳ Start countdown</a>
+      <a class="btn" href="#jobs">💼 Add job application</a>
+      <a class="btn" href="#garden">🌷 Open my syllabus</a>
+    </div></div>
+  </div>`;
+};
+
+function ttRow(t){
+  const k=today(),d=isDone(t.id,k),run=S.tt&&S.tt.id===t.id;
+  const sel=(opts,v,f)=>`<select data-chg="f" data-id="${esc(t.id)}" data-f="${f}">${opts.map(([o,l])=>`<option value="${o}" ${o===v?'selected':''}>${l}</option>`).join('')}</select>`;
+  return `<tr class="${inBlock(t)&&onDay(t,k)?'cur':''}">
+  <td><input type="checkbox" data-act="done" data-id="${esc(t.id)}" ${d?'checked':''} aria-label="Done today"></td>
+  <td><input type="time" value="${esc(t.start)}" data-chg="f" data-id="${esc(t.id)}" data-f="start"> – <input type="time" value="${esc(t.end)}" data-chg="f" data-id="${esc(t.id)}" data-f="end"></td>
+  <td><input value="${esc(t.title)}" data-chg="f" data-id="${esc(t.id)}" data-f="title" style="width:100%;min-width:170px"></td>
+  <td>${sel(Object.entries(CATS).map(([c,[l]])=>[c,l]),t.cat,'cat')}</td>
+  <td>${sel([['daily','Daily'],['weekdays','Mon–Fri'],['once','One-time']],t.rep,'rep')}${t.rep==='once'?` <input type="date" value="${esc(t.date)}" data-chg="f" data-id="${esc(t.id)}" data-f="date">`:''}</td>
+  <td class="small">${hms(elapsed(t,k)*1000)}</td>
+  <td><button class="ghost" data-act="tt" data-id="${esc(t.id)}">${run?'■ Stop':'▶ Timer'}</button> <button class="ghost" data-act="del" data-id="${esc(t.id)}" aria-label="Delete">✕</button></td></tr>`;
+}
+V.timetable=()=>`<h1>My Timetable 🕒</h1>
+<p class="small">Tick today's blocks, edit times and names, and use timers to track real time spent. Changes save automatically.</p>
+<div class="card" style="overflow-x:auto"><table>
+<tr><th></th><th>Time</th><th>Activity</th><th>Category</th><th>Repeat</th><th>Spent today</th><th></th></tr>
+${[...S.tasks].sort((a,b)=>mins(a.start)-mins(b.start)).map(ttRow).join('')}
+</table></div>
+<div class="card"><h3>Add a task ➕</h3>
+<form class="row" data-form="addTask">
+<label>Start<input type="time" name="s" required></label>
+<label>End<input type="time" name="e" required></label>
+<label>Title<input name="t" required placeholder="e.g. Read OWASP notes"></label>
+<label>Category<select name="c">${Object.entries(CATS).map(([c,[l]])=>`<option value="${c}">${l}</option>`).join('')}</select></label>
+<label>Repeat<select name="r"><option value="daily">Daily</option><option value="weekdays">Mon–Fri</option><option value="once">One-time</option></select></label>
+<label>Date (one-time)<input type="date" name="d"></label>
+<button>Add task</button></form></div>`;
+
+V.garden=()=>{const T=sylTotal();
+  return `<h1>My Learning Garden 🌷</h1><p class="small">Tick topics as you master them. Progress updates across the app.</p>
+  <div class="card"><div class="small">Overall: ${T.d} of ${T.n} topics · ${T.p}%</div><div class="bar"><i style="width:${T.p}%"></i></div></div>`+
+  SUB.map((s,i)=>`<details class="card" data-sub="${i}" ${openSubs.has(i)?'open':''}><summary>${s[0]} · ${s[1]} <span class="pill">${sylPct(i)}%</span></summary>
+  <div class="bar" style="margin:8px 0 12px"><i style="width:${sylPct(i)}%"></i></div>
+  <div style="overflow-x:auto"><table>${topics[i].map(x=>{const v=syl(x.k);return `<tr><td style="width:30px"><input type="checkbox" data-act="syl" data-k="${x.k}" ${v.st==='done'?'checked':''} aria-label="Completed"></td><td class="${v.st==='done'?'t':''}">${esc(x.t)}</td><td><select data-chg="syl" data-k="${x.k}" data-f="pr">${[['H','High'],['M','Medium'],['L','Low']].map(([p,l])=>`<option value="${p}" ${p===v.pr?'selected':''}>${l}</option>`).join('')}</select></td><td><select data-chg="syl" data-k="${x.k}" data-f="st">${[['not','Not started'],['learning','Learning'],['done','Completed']].map(([o,l])=>`<option value="${o}" ${o===v.st?'selected':''}>${l}</option>`).join('')}</select></td><td><input data-chg="syl" data-k="${x.k}" data-f="note" value="${esc(v.note)}" placeholder="Notes" style="width:150px"></td><td class="small">${v.date||''}</td></tr>`}).join('')}</table></div></details>`).join('');
+};
+
+function jobList(){
+  const q=jobQ.toLowerCase();
+  const L=S.jobs.filter(x=>(!jobSt||x.status===jobSt)&&(!q||(x.company+' '+x.role).toLowerCase().includes(q)));
+  if(!L.length)return '<div class="empty">🌷 No applications yet. Add your first one above.</div>';
+  return `<div style="overflow-x:auto"><table><tr><th>Company</th><th>Role</th><th>Category</th><th>Applied</th><th>Status</th><th></th></tr>${L.map(x=>`<tr><td>${esc(x.company)}</td><td>${esc(x.role)}</td><td class="small">${esc(x.cat)}</td><td class="small">${esc(x.date)||'—'}</td><td><select data-chg="jobSt" data-id="${esc(x.id)}">${JST.map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="ghost" data-act="jobEdit" data-id="${esc(x.id)}">Edit</button> <button class="ghost" data-act="jobDel" data-id="${esc(x.id)}" aria-label="Delete">✕</button></td></tr>`).join('')}</table></div>`;
+}
+V.jobs=()=>{
+  const j=editJob?S.jobs.find(x=>x.id===editJob):null,v=f=>j?esc(j[f]||''):'';
+  const cnt=s=>S.jobs.filter(x=>x.status===s).length;
+  const up=S.jobs.filter(x=>x.follow).sort((a,b)=>a.follow.localeCompare(b.follow)).slice(0,5);
+  return `<h1>Job Applications 💼</h1>
+  <div class="grid">
+    <div class="stat"><span class="small">Total applications</span><b>${S.jobs.length}</b></div>
+    <div class="stat"><span class="small">Assessments</span><b>${cnt('Assessment')}</b></div>
+    <div class="stat"><span class="small">Interviews</span><b>${cnt('Interview')}</b></div>
+    <div class="stat"><span class="small">Selected 🎉</span><b>${cnt('Selected 🎉')}</b></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>${j?'Edit application':'Add application'}</h3>
+  <form class="row" data-form="job">
+    <input type="hidden" name="id" value="${j?j.id:''}">
+    <label>Company<input name="company" required value="${v('company')}"></label>
+    <label>Role<input name="role" required value="${v('role')}"></label>
+    <label>Category<select name="cat">${JCATS.map(c=>`<option ${j&&j.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>
+    <label>Location<input name="loc" value="${v('loc')}"></label>
+    <label>Applied on<input type="date" name="date" value="${v('date')}"></label>
+    <label>Follow-up date<input type="date" name="follow" value="${v('follow')}"></label>
+    <label>Resume version<input name="resume" value="${v('resume')}"></label>
+    <label>Salary (optional)<input name="salary" value="${v('salary')}"></label>
+    <label>Status<select name="status">${JST.map(s=>`<option ${j&&j.status===s?'selected':''}>${s}</option>`).join('')}</select></label>
+    <label style="flex:1 1 100%">Job URL or description<input name="url" value="${v('url')}"></label>
+    <label style="flex:1 1 100%">Notes<input name="notes" value="${v('notes')}"></label>
+    <button>${j?'Save changes':'Add application'}</button>${j?'<button type="button" class="ghost" data-act="jobCancel">Cancel</button>':''}
+  </form></div>
+  <div class="card">
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><input placeholder="Search company or role" data-inp="jq" value="${esc(jobQ)}" style="flex:1;min-width:200px"><select data-inp="js"><option value="">All statuses</option>${JST.map(s=>`<option ${s===jobSt?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div id="jobList">${jobList()}</div>
+  </div>
+  <div class="split">
+    <div class="card"><h3>Upcoming follow-ups 📅</h3>${up.length?up.map(x=>`<div style="padding:4px 0">${esc(x.follow)} · ${esc(x.company)} (${esc(x.role)})</div>`).join(''):'<div class="small">No follow-ups scheduled yet ✨</div>'}</div>
+    <div class="card"><h3>Status breakdown</h3>${JST.map(s=>{const c=cnt(s),p=S.jobs.length?c/S.jobs.length*100:0;return `<div class="small" style="margin-top:6px">${s} · ${c}</div><div class="bar"><i style="width:${p}%"></i></div>`}).join('')}</div>
+  </div>`;
+};
+
+V.focus=()=>{
+  const k=today(),t=S.focusT,mt=S.focusT.tot||1;
+  const todayMin=S.focus.filter(x=>x.d===k).reduce((a,x)=>a+Number(x.m||0),0)+(t.run?Math.max(0,(t.tot-tmrLeft('focusT'))/60000):0);
+  const hist=S.focus.slice(-8).reverse();
+  const off=C*(1-tmrLeft('focusT')/mt);
+  return `<h1>Focus Room 🎧</h1><p class="quote">${QUOTES[new Date().getDate()%QUOTES.length]}</p>
+  <div class="split">
+   <div class="card" style="text-align:center">
+     <div class="small">Studying: ${esc(S.focusSub)}</div>
+     <svg viewBox="0 0 240 240" class="ring" style="max-width:240px;width:100%"><circle cx="120" cy="120" r="100" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="focusRing" cx="120" cy="120" r="100" fill="none" stroke="var(--blossom)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 120 120)" style="transition:stroke-dashoffset .3s"/></svg>
+     <div class="big" id="focusT" style="margin-top:-150px;font-size:40px;position:relative">${hms(tmrLeft('focusT'))}</div>
+     <div style="height:110px"></div>
+     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+       <button data-act="focusGo">${t.run?'Pause':(t.rem>0&&t.rem<t.tot)?'Resume':'Start focus'}</button>
+       <button class="ghost" data-act="focusReset">Reset</button>
+     </div>
+   </div>
+   <div>
+     <div class="card"><h3>Session setup</h3>
+       <label class="small">Subject<br><select data-chg="fset" data-f="focusSub" style="width:100%">${SUB.map(s=>`<option ${s[1]===S.focusSub?'selected':''}>${esc(s[1])}</option>`).join('')}<option ${S.focusSub==='Other'?'selected':''}>Other</option></select></label>
+       <label class="small" style="display:block;margin-top:10px">Length<br><select data-chg="fset" data-f="focusMin" style="width:100%">${[15,25,30,45,60,90].map(m=>`<option value="${m}" ${m===S.focusMin?'selected':''}>${m} minutes</option>`).join('')}</select></label>
+       <p class="small">Changing the length takes effect the next time you start or reset.</p>
+     </div>
+     <div class="card"><h3>Today 🌷</h3><div class="big" style="font-size:36px">${todayMin} min</div><div class="small">${S.focus.filter(x=>x.d===k).length} sessions completed</div></div>
+     <div class="card"><h3>Recent sessions</h3>${hist.length?hist.map(x=>`<div style="padding:4px 0;border-bottom:1px solid var(--line)">${x.d} · ${x.m} min · ${esc(x.s)}</div>`).join(''):'<div class="small">No sessions yet. Your first one starts a streak 🌸</div>'}</div>
+   </div>
+  </div>`;
+};
+
+V.timers=()=>{
+  const cd=S.cd,pm=S.pomo;
+  const pad2=(v)=>`value="${v}"`;
+  return `<h1>Clock & Timers ⏰</h1>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+  <div class="card"><h3>🌙 Live clock</h3>
+    <div class="big" id="clk">--:--</div><div class="small" id="clkd"></div>
+    <div class="small" style="margin:6px 0">Timezone: ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}</div>
+    <button class="ghost" data-act="h24">Switch to ${S.h24?'12':'24'}-hour format</button>
+  </div>
+  <div class="card"><h3>⏱ Stopwatch</h3>
+    <div class="big" id="sw">${hms(swMs())}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
+      <button data-act="swGo">${SW.run?'Pause':SW.base?'Resume':'Start'}</button>
+      <button class="mauve" data-act="swLap" ${SW.run?'':'disabled'}>Lap</button>
+      <button class="ghost" data-act="swReset">Reset</button></div>
+    <div class="small">${SW.laps.slice().reverse().map((l,i)=>`Lap ${SW.laps.length-i}: ${hms(l)}`).join('<br>')}</div>
+  </div>
+  <div class="card"><h3>⏳ Countdown</h3>
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
+      <input type="number" min="0" max="99" step="1" id="cdH" value="0" style="width:70px" aria-label="Hours"> h
+      <input type="number" min="0" max="59" id="cdM" value="5" style="width:70px" aria-label="Minutes"> m
+      <input type="number" min="0" max="59" id="cdS" value="0" style="width:70px" aria-label="Seconds"> s</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${[5,10,15,25,30,45,60,90].map(m=>`<button class="ghost" data-act="pre" data-m="${m}">${m}m</button>`).join('')}</div>
+    <div class="big" id="cd">${hms(tmrLeft('cd'))}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+      <button data-act="cdGo">${cd.run?'Pause':(cd.rem>0&&cd.rem<cd.tot)?'Resume':'Start'}</button>
+      <button class="ghost" data-act="cdReset">Reset</button></div>
+  </div>
+  <div class="card"><h3>🍅 Pomodoro</h3>
+    <div class="small" id="pmode">${S.pomoMode==='focus'?'Focus':S.pomoMode==='short'?'Short break':'Long break'} · sessions today: ${S.pomoDay[today()]||0}</div>
+    <div class="big" id="pomo">${hms(tmrLeft('pomo'))}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
+      <button data-act="pomoGo">${pm.run?'Pause':(pm.rem>0&&pm.rem<pm.tot)?'Resume':'Start'}</button>
+      <button class="mauve" data-act="pomoSkip">Skip</button>
+      <button class="ghost" data-act="pomoReset">Reset</button></div>
+    <div style="display:flex;gap:8px;font-size:12px">
+      <label>Focus<input type="number" min="1" data-chg="pcfg" data-f="f" value="${S.pomoCfg.f}" style="width:64px"></label>
+      <label>Short<input type="number" min="1" data-chg="pcfg" data-f="s" value="${S.pomoCfg.s}" style="width:64px"></label>
+      <label>Long<input type="number" min="1" data-chg="pcfg" data-f="l" value="${S.pomoCfg.l}" style="width:64px"></label></div>
+  </div>
+  <div class="card" style="grid-column:1/-1"><h3>🔔 Alarms</h3>
+    <p class="small">Alarms ring only while this website is open, and browsers may block sound until you interact with the page. For guaranteed alarms, use your phone or computer's clock app.</p>
+    <form class="row" data-form="alarm">
+      <label>Time<input type="time" name="t" required></label>
+      <label>Label<input name="l" placeholder="e.g. Pooja" maxlength="40"></label>
+      <label>Repeat<select name="rep"><option value="daily">Daily</option><option value="once">One-time</option></select></label>
+      <label>Date (one-time)<input type="date" name="d"></label>
+      <button>Add alarm</button></form>
+    <div style="overflow-x:auto;margin-top:10px"><table>${S.alarms.length?S.alarms.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(a=>`<tr><td><b>${ft(a.time)}</b></td><td>${esc(a.label)}</td><td class="small">${a.rep==='daily'?'Daily':esc(a.date)}</td><td><label class="small"><input type="checkbox" data-act="alOn" data-id="${esc(a.id)}" ${a.on?'checked':''}> on</label></td><td><button class="ghost" data-act="alDel" data-id="${esc(a.id)}" aria-label="Delete">✕</button></td></tr>`).join(''):'<tr><td class="empty">No alarms yet 🔔</td></tr>'}</table></div>
+  </div></div>`;
+};
+
+const HM=(d)=>d;
+V.habits=()=>{
+  const days=[...Array(7)].map((_,i)=>addDays(today(),i-6)),k=today();
+  const doneToday=S.habits.filter(h=>h.done[k]).length;
+  return `<h1>Habit Tracker 🌿</h1>
+  <div class="card" style="overflow-x:auto"><table>
+    <tr><th>Habit</th>${days.map(d=>`<th>${DN[wd(d)]}<br><span class="small">${d.slice(8)}</span></th>`).join('')}<th>Week</th><th>Streak</th><th></th></tr>
+    ${S.habits.map(h=>{const elapsedDays=days.filter(d=>d<=today()).length,w=days.filter(d=>d<=today()&&h.done[d]).length;return `<tr><td>${esc(h.name)}</td>${days.map(d=>`<td><button class="ghost ${h.done[d]?'hon':''}" style="padding:4px 9px" data-act="hab" data-id="${esc(h.id)}" data-d="${d}" aria-label="${esc(h.name)} ${d}">${h.done[d]?'✓':'·'}</button></td>`).join('')}<td>${elapsedDays?Math.round(w/elapsedDays*100):0}%</td><td>🔥 ${hstreak(h)}</td><td><button class="ghost" data-act="habDel" data-id="${esc(h.id)}" aria-label="Delete habit">✕</button></td></tr>`}).join('')}
+  </table></div>
+  <div class="split">
+    <div class="card"><h3>Today 🌸</h3><div class="big" style="font-size:36px">${doneToday} / ${S.habits.length}</div><div class="bar"><i style="width:${S.habits.length?doneToday/S.habits.length*100:0}%"></i></div></div>
+    <div class="card"><h3>Add a habit</h3><form class="row" data-form="habit"><label style="flex:1">Habit name<input name="n" required maxlength="50"></label><button>Add habit</button></form></div>
+  </div>`;
+};
+
+function recentNotes(){
+  const ks=[...Array(7)].map((_,i)=>addDays(today(),-i)).filter(k=>S.notes[k]);
+  return ks.length?ks.map(k=>`<div style="margin-bottom:8px"><span class="pill">${k}</span> ${esc(S.notes[k])}</div>`).join(''):'<div class="small">Your notes from the past week will appear here 🌿</div>';
+}
+V.comm=()=>{
+  const k=today(),c=S.comm[k]||{},done=COMM.filter((_,i)=>c[i]).length;
+  return `<h1>Communication & Knowledge 🌍</h1>
+  <div class="split">
+   <div class="card"><h3>Today's checklist</h3><div class="big" style="font-size:32px">${done} / ${COMM.length}</div><div class="bar"><i style="width:${done/COMM.length*100}%"></i></div></div>
+   <div class="card"><h3>Daily checklist ✨</h3>${COMM.map((x,i)=>`<label style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center"><input type="checkbox" data-act="comm" data-i="${i}" ${c[i]?'checked':''}> <span class="${c[i]?'t':''}">${esc(x)}</span></label>`).join('')}</div>
+  </div>
+  <div class="card"><h3>What I learned today 📝</h3><textarea data-chg="note" data-k="${k}" placeholder="Summarise topics, new words, GD points…">${esc(S.notes[k]||'')}</textarea></div>
+  <div class="card"><h3>Recent notes</h3>${recentNotes()}</div>`;
+};
+
+V.life=()=>{
+  const k=today(),m=S.mood[k];
+  const ml=m?(MOODS.find(x=>x[0]===m)||[])[1]:'';
+  return `<h1>Life & Self-Care 🎀</h1>
+  <div class="card"><h3>How are you today? 🫶🏻</h3>
+    <div class="dots">${MOODS.map(([e,l])=>`<button title="${l}" class="${m===e?'on':''}" data-act="mood" data-m="${e}" aria-label="${l}">${e}</button>`).join('')}</div>
+    <p class="small">${m?'Feeling '+ml.toLowerCase()+' today.':'Pick a mood to log it.'}</p></div>
+  <div class="card"><h3>Watchlist & reading 🎬📚</h3>
+    <form class="row" data-form="watch"><label>Title<input name="t" required maxlength="80"></label>
+    <label>Type<select name="ty"><option>Movie</option><option>Series</option><option>Book</option><option>Music / hobby</option></select></label><button>Add</button></form>
+    <div style="overflow-x:auto;margin-top:10px"><table>${S.watch.length?S.watch.map(w=>`<tr><td style="width:30px"><input type="checkbox" data-act="watch" data-id="${esc(w.id)}" ${w.done?'checked':''} aria-label="Done"></td><td class="${w.done?'t':''}">${esc(w.t)}</td><td class="small">${esc(w.ty)}</td><td><button class="ghost" data-act="watchDel" data-id="${esc(w.id)}" aria-label="Delete">✕</button></td></tr>`).join(''):'<tr><td class="empty">Nothing here yet. Add something lovely 🎐</td></tr>'}</table></div></div>
+  <div class="card"><h3>Things that make me happy 🌷</h3>
+    <form class="row" data-form="happy"><label style="flex:1">Add<input name="h" required maxlength="120"></label><button>Add</button></form>
+    <ul>${S.happy.map((h,i)=>`<li style="margin:6px 0">${esc(h)} <button class="ghost" data-act="happyDel" data-i="${i}" aria-label="Delete">✕</button></li>`).join('')||'<li class="small">Small joys go here 🦋</li>'}</ul></div>
+  <div class="card"><h3>Personal journal 📔</h3><textarea data-chg="journal" data-k="${k}" placeholder="How did today feel?">${esc(S.journal[k]||'')}</textarea></div>`;
+};
+
+V.settings=()=>`<h1>Settings ⚙️</h1>
+<div class="card"><h3>Profile & display</h3>
+  <form class="row">
+   <label>Name shown on dashboard<input data-chg="set" data-f="name" value="${esc(S.name)}" maxlength="30"></label>
+   <label>Theme<select data-chg="set" data-f="theme"><option value="light" ${S.theme==='light'?'selected':''}>Light</option><option value="dark" ${S.theme==='dark'?'selected':''}>Dark</option></select></label>
+   <label>Clock format<select data-chg="set" data-f="h24"><option value="12" ${!S.h24?'selected':''}>12-hour</option><option value="24" ${S.h24?'selected':''}>24-hour</option></select></label>
+   <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-chg="set" data-f="sound" ${S.sound?'checked':''}> Sound on</label>
+  </form></div>
+<div class="card"><h3>Data 🌿</h3>
+  <p class="small">Everything is saved in this browser's localStorage. Export regularly to keep a backup.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+    <button data-act="export">⬇ Export all data (JSON)</button>
+    <label class="btn" style="cursor:pointer">⬆ Import backup<input type="file" accept="application/json" data-chg="import" style="display:none"></label>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="ghost" data-act="resetToday">↺ Reset today's ticks (keeps syllabus)</button>
+    <button class="mauve" data-act="clearAll">🗑 Clear all data</button>
+  </div></div>`;
+
+function render(){
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));
+  $('#app').innerHTML=V[page]();
+  tick(true);
+}
+function go(){const h=location.hash.slice(1)||'home';page=PAGES.some(p=>p[0]===h)?h:'home';$('#nav').innerHTML=PAGES.map(([id,l])=>`<a href="#${id}">${l}</a>`).join('');render()}
+
+/* ---------- ticker ---------- */
+function tick(force){
+  const d=new Date(),hm=pad(d.getHours())+':'+pad(d.getMinutes());
+  const set=(id,v)=>{const el=document.getElementById(id);if(el&&el.textContent!==v)el.textContent=v};
+  set('clk',S.h24?hm:f12(hm));
+  set('clkd',d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+  set('sw',hms(swMs()));
+  set('cd',hms(tmrLeft('cd')));set('pomo',hms(tmrLeft('pomo')));set('focusT',hms(tmrLeft('focusT')));
+  const fr=document.getElementById('focusRing');
+  if(fr)fr.style.strokeDashoffset=C*(1-tmrLeft('focusT')/(S.focusT.tot||1));
+  ['cd','focusT','pomo'].forEach(k=>{if(S[k].run&&S[k].end<=Date.now())onDone(k)});
+  if(hm!==lastMin){lastMin=hm;checkAlarms(hm);if(page==='home')render()}
+  const now=Date.now();
+  pend=pend.filter(p=>{if(now>=p.at){ringing.push(p.a);return false}return true});
+  if(ringing.length&&now-lastBeep>4000){beep();lastBeep=now}
+  ringUI();
+}
+setInterval(()=>tick(false),250);
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id,k=today();
+  const h=S.habits.find(x=>x.id===id);
+  switch(a){
+    case'done':{S.done[k]=S.done[k]||{};const was=!!S.done[k][id];if(was)delete S.done[k][id];else S.done[k][id]=true;
+      save();if(!was){const st=dayStat(k);if(st.c===st.n&&st.n)toast('🎀 Every block done today. You are glowing ✨');else toast('🌷 Nice work! Keep going')}render();break}
+    case'tt':{if(S.tt&&S.tt.id===id){const t=S.tasks.find(x=>x.id===id);const sec=(Date.now()-S.tt.start)/1000;S.spent[S.tt.k]=S.spent[S.tt.k]||{};S.spent[S.tt.k][S.tt.id]=((S.spent[S.tt.k][S.tt.id])||0)+sec;S.tt=null}
+      else{if(S.tt){const sec=(Date.now()-S.tt.start)/1000;S.spent[S.tt.k]=S.spent[S.tt.k]||{};S.spent[S.tt.k][S.tt.id]=((S.spent[S.tt.k][S.tt.id])||0)+sec}S.tt={id,k,start:Date.now()}}
+      save();render();break}
+    case'del':if(confirm('Delete this task?')){S.tasks=S.tasks.filter(t=>t.id!==id);save();render()}break;
+    case'syl':{const key=b.dataset.k,v=syl(key),st=v.st==='done'?'not':'done';S.syl[key]={...v,st,date:st==='done'?k:''};save();if(st==='done')toast('🦋 Topic mastered!');render();break}
+    case'jobEdit':editJob=id;render();window.scrollTo({top:0,behavior:'smooth'});break;
+    case'jobCancel':editJob=null;render();break;
+    case'jobDel':if(confirm('Delete this application?')){S.jobs=S.jobs.filter(x=>x.id!==id);save();render()}break;
+    case'hab':{const d=b.dataset.d;if(!h)break;if(h.done[d])delete h.done[d];else h.done[d]=true;save();
+      if(d===k&&S.habits.every(x=>x.done[k]))toast('🌟 All habits done today! Celebrate, you radiant thing 🦢');render();break}
+    case'habDel':if(confirm('Delete this habit?')){S.habits=S.habits.filter(x=>x.id!==id);save();render()}break;
+    case'comm':{const i=b.dataset.i;S.comm[k]=S.comm[k]||{};S.comm[k][i]=!S.comm[k][i];save();render();break}
+    case'mood':S.mood[k]=b.dataset.m;save();render();break;
+    case'watch':{const w=S.watch.find(x=>x.id===id);if(w)w.done=!w.done;save();render();break}
+    case'watchDel':S.watch=S.watch.filter(x=>x.id!==id);save();render();break;
+    case'happyDel':S.happy.splice(+b.dataset.i,1);save();render();break;
+    case'focusGo':{const t=S.focusT;if(!t.run&&!(t.rem>0&&t.rem<t.tot))S.focusRun={m:S.focusMin,s:S.focusSub};tmrGo('focusT',S.focusMin*60000);render();break}
+    case'focusReset':tmrReset('focusT',S.focusMin*60000);render();break;
+    case'pre':{const m=+b.dataset.m;$('#cdH').value=Math.floor(m/60);$('#cdM').value=m%60;$('#cdS').value=0;tmrReset('cd',m*60000);render();break}
+    case'cdGo':case'cdReset':{const hs=$('#cdH'),mi=$('#cdM'),ss=$('#cdS'),h=Number(hs.value),m=Number(mi.value),s=Number(ss.value);
+      if(![h,m,s].every(Number.isInteger)||h<0||h>99||m<0||m>59||s<0||s>59){toast('Use whole numbers: hours 0–99, minutes and seconds 0–59 ⏳');break}
+      const ms=(h*3600+m*60+s)*1000;if(a==='cdReset'){tmrReset('cd',ms);render();break}if(!ms&&!S.cd.run){toast('Set a duration first ⏳');break}tmrGo('cd',ms);render();break}
+    case'swGo':if(SW.run){SW.base=swMs();SW.run=false}else{SW.st=Date.now();SW.run=true}saveSW();render();break;
+    case'swLap':if(SW.run){SW.laps.push(swMs());saveSW();render()}break;
+    case'swReset':SW={run:false,base:0,st:0,laps:[]};saveSW();render();break;
+    case'pomoGo':tmrGo('pomo',durFor(S.pomoMode));render();break;
+    case'pomoSkip':{const nm=S.pomoMode==='focus'?(S.pomoCycle+1)%4===0?'long':'short':'focus';S.pomoMode=nm;if(nm==='focus')S.pomoCycle=S.pomoCycle;tmrReset('pomo',durFor(nm));render();break}
+    case'pomoReset':tmrReset('pomo',durFor(S.pomoMode));render();break;
+    case'alOn':{const al=S.alarms.find(x=>x.id===id);if(al)al.on=b.checked;save();break}
+    case'alDel':S.alarms=S.alarms.filter(x=>x.id!==id);save();render();break;
+    case'dismiss':ringing.shift();ringUI();break;
+    case'snooze':{const r=ringing.shift();if(r)pend.push({a:r,at:Date.now()+300000});ringUI();toast('⏰ Snoozed for 5 minutes');break}
+    case'h24':S.h24=!S.h24;save();render();break;
+    case'resetToday':if(confirm("Reset today's task, habit and communication ticks? Syllabus progress and notes are kept.")){delete S.done[k];delete S.spent[k];delete S.comm[k];S.habits.forEach(h=>delete h.done[k]);save();render()}break;
+    case'export':{const bl=new Blob([JSON.stringify({...S,stopwatch:SW},null,2)],{type:'application/json'});const an=document.createElement('a');an.href=URL.createObjectURL(bl);an.download='bloomspace-backup-'+today()+'.json';an.click();setTimeout(()=>URL.revokeObjectURL(an.href),1000);toast('⬇ Backup downloaded 🌸');break}
+    case'clearAll':if(confirm('Delete ALL your data? This cannot be undone.')&&confirm('Really? Export first if you want to keep anything.')){try{localStorage.removeItem(K);localStorage.removeItem(K+'.stopwatch')}catch(e){}S=DEF();SW={run:false,base:0,st:0,laps:[]};save();saveSW();applyTheme();render();toast('🌱 Fresh start')}break;
+  }
+});
+
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset,val=t.type==='checkbox'?t.checked:t.value,k=today();
+  if(!d.chg)return;
+  switch(d.chg){
+    case'f':{const task=S.tasks.find(x=>x.id===d.id);if(!task)break;
+      const candidate={...task,[d.f]:val};if(d.f==='date'&&!val)candidate.date=k;
+      if(['start','end'].includes(d.f)&&!validTime(val)){toast('Enter a valid time 🕒');render();break}
+      if(d.f==='rep'&&val==='once'&&!candidate.date){candidate.date=k;}
+      if(['start','end'].includes(d.f)&&val===candidate[d.f==='start'?'end':'start']){toast('Start and end must be different 🕒');render();break}
+      if(['start','end','rep','date'].includes(d.f)&&taskConflict(candidate,task.id)){toast('This task overlaps another scheduled task ⚠️');render();break}
+      Object.assign(task,candidate);save();if(d.f==='rep'||d.f==='date')render();break}
+    case'syl':{const v=syl(d.k);const nv={...v,[d.f]:val};if(d.f==='st')nv.date=val==='done'?k:'';S.syl[d.k]=nv;save();if(d.f==='st')render();break}
+    case'jobSt':{const j=S.jobs.find(x=>x.id===d.id);if(j){j.status=val;save();render()}break}
+    case'note':S.notes[d.k]=val;save();break;
+    case'journal':S.journal[d.k]=val;save();break;
+    case'fset':S[d.f]=d.f==='focusMin'?+val:val;save();if(d.f==='focusSub')render();break;
+    case'pcfg':{S.pomoCfg[d.f]=Math.max(1,+val||1);if(!S.pomo.run)tmrReset('pomo',durFor(S.pomoMode));save();render();break}
+    case'set':{if(d.f==='name')S.name=val.trim()||'Anvi';if(d.f==='theme')S.theme=val;if(d.f==='h24')S.h24=val==='24';if(d.f==='sound')S.sound=t.checked;save();applyTheme();render();break}
+    case'import':{const f=t.files&&t.files[0];if(!f)break;if(f.size>5*1024*1024){toast('⚠️ Backup is too large (maximum 5 MB).');t.value='';break}const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),defaults=DEF();if(!o||typeof o!=='object'||Array.isArray(o)||!Array.isArray(o.tasks)||!o.tasks.every(x=>x&&typeof x==='object'&&validTime(x.start)&&validTime(x.end)&&typeof x.title==='string'&&['daily','weekdays','once'].includes(x.rep)&&CATS[x.cat]))throw new Error('bad');for(const key of ['jobs','habits','focus','alarms','watch','happy'])if(o[key]!==undefined&&!Array.isArray(o[key]))throw new Error('bad');for(const key of ['done','spent','syl','comm','notes','journal','mood','pomoCfg','cd','focusT','pomo'])if(o[key]!==undefined&&(!o[key]||typeof o[key]!=='object'||Array.isArray(o[key])))throw new Error('bad');if(o.theme!==undefined&&!['light','dark'].includes(o.theme))throw new Error('bad');if(o.stopwatch!==undefined&&(!o.stopwatch||typeof o.stopwatch!=='object'||!Array.isArray(o.stopwatch.laps)))throw new Error('bad');const next={...defaults};for(const key of Object.keys(defaults))if(Object.prototype.hasOwnProperty.call(o,key))next[key]=o[key];if(!next.jobs.every(x=>x&&typeof x.company==='string'&&typeof x.role==='string')||!next.habits.every(x=>x&&typeof x.name==='string'))throw new Error('bad');const prev=S,prevSW=SW;S=next;if(o.stopwatch)SW={run:!!o.stopwatch.run,base:Number(o.stopwatch.base)||0,st:Number(o.stopwatch.st)||0,laps:o.stopwatch.laps.map(Number).filter(Number.isFinite)};if(!save()){S=prev;SW=prevSW;return}saveSW();applyTheme();render();toast('🌸 Backup imported')}catch(err){toast('⚠️ That file is not a valid Bloomspace backup. Existing data was kept.')}finally{t.value=''}};r.readAsText(f);break}
+  }
+});
+document.addEventListener('input',e=>{
+  const d=e.target.dataset;
+  if(d.inp==='jq'){jobQ=e.target.value;const el=$('#jobList');if(el)el.innerHTML=jobList()}
+  if(d.inp==='js'){jobSt=e.target.value;const el=$('#jobList');if(el)el.innerHTML=jobList()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sub!==undefined){const i=+d.dataset.sub;d.open?openSubs.add(i):openSubs.delete(i)}},true);
+
+document.addEventListener('submit',e=>{
+  const f=e.target.dataset.form;if(!f)return;e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target)),k=today();
+  if(f==='addTask'){
+    if(!validTime(d.s)||!validTime(d.e)||!d.t.trim())return toast('Please enter valid times and a task title 🌷');
+    if(d.s===d.e)return toast('Start and end must be different 🕒');
+    if(d.r==='once'&&!d.d)return toast('Choose a date for a one-time task 📅');
+    const task={id:'t'+Date.now()+'-'+Math.random().toString(36).slice(2,7),start:d.s,end:d.e,title:d.t.trim(),cat:d.c,rep:d.r,date:d.r==='once'?d.d:''};
+    if(taskConflict(task))return toast('This task overlaps another scheduled task ⚠️');
+    S.tasks.push(task);toast('🌸 Task added');
+  }
+  if(f==='job'){
+    if(!d.company.trim()||!d.role.trim())return toast('Company and role are needed 💼');
+    const rec={id:d.id||'j'+Date.now(),company:d.company.trim(),role:d.role.trim(),cat:d.cat,loc:d.loc||'',date:d.date||'',follow:d.follow||'',resume:d.resume||'',salary:d.salary||'',status:d.status,url:d.url||'',notes:d.notes||''};
+    if(d.id)S.jobs=S.jobs.map(x=>x.id===d.id?rec:x);else S.jobs.push(rec);
+    editJob=null;toast('💼 Application saved');
+  }
+  if(f==='habit'){if(!d.n.trim())return;S.habits.push({id:'h'+Date.now(),name:d.n.trim(),done:{}});toast('🌿 Habit added')}
+  if(f==='watch'){if(!d.t.trim())return;S.watch.push({id:'w'+Date.now(),t:d.t.trim(),ty:d.ty,done:false})}
+  if(f==='happy'){if(!d.h.trim())return;S.happy.push(d.h.trim())}
+  if(f==='alarm'){
+    if(!d.t)return toast('Pick an alarm time 🔔');
+    if(d.rep==='once'&&!d.d)return toast('Choose a date for a one-time alarm 📅');
+    if(S.alarms.some(a=>a.on&&a.time===d.t&&a.rep===d.rep&&(d.rep==='daily'||a.date===d.d)))return toast('An enabled alarm already exists for that time 🔔');
+    S.alarms.push({id:'a'+Date.now(),time:d.t,label:d.l||'Alarm',rep:d.rep||'daily',date:d.d||k,on:true,last:''});
+    try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(err){}
+    toast('🔔 Alarm set');
+  }
+  save();render();
+});
+
+window.addEventListener('hashchange',go);
+applyTheme();
+go();
+</script>
+</body>
+</html>
